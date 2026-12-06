@@ -256,10 +256,11 @@ object Logger {
      * Silently degrades if Crashlytics is unavailable (e.g. missing google-services.json).
      */
     private fun reportToCrashService(entry: LogEntry) {
-        runCatching {
+        try {
             val instance = FirebaseCrashlytics.getInstance()
             instance.log("[${entry.category.tag}] ${entry.tag}: ${entry.message}")
             entry.throwable?.let { instance.recordException(it) }
+        } catch (_: Throwable) {
         }
     }
 

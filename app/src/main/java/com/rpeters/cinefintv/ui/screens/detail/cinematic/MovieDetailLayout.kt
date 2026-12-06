@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.rpeters.cinefintv.ui.components.ImmersiveBackground
 import com.rpeters.cinefintv.ui.components.TvMediaCard
+import com.rpeters.cinefintv.ui.navigation.tryRequestFocus
 import com.rpeters.cinefintv.ui.screens.detail.CastModel
 import com.rpeters.cinefintv.ui.screens.detail.DetailAnchor
 import com.rpeters.cinefintv.ui.screens.detail.DetailShelfPanel
@@ -118,7 +119,7 @@ fun MovieDetailLayout(
                             if (listState.isScrollInProgress) return@FlatDetailHero
                             coroutineScope.launch {
                                 listState.scrollToItemAndAwaitLayout(firstContentIndex)
-                                runCatching { firstContentFocusRequester.requestFocus() }
+                                firstContentFocusRequester.tryRequestFocus()
                             }
                         }
                     } else {
@@ -166,7 +167,7 @@ fun MovieDetailLayout(
                                                     nativeEvent.keyCode == android.view.KeyEvent.KEYCODE_DPAD_UP -> {
                                                     coroutineScope.launch {
                                                         listState.scrollToItemAndAwaitLayout(0)
-                                                        runCatching { primaryActionFocusRequester.requestFocus() }
+                                                        primaryActionFocusRequester.tryRequestFocus()
                                                     }
                                                     true
                                                 }
@@ -177,10 +178,10 @@ fun MovieDetailLayout(
                                                     coroutineScope.launch {
                                                         if (trailers.isNotEmpty()) {
                                                             listState.scrollToItemAndAwaitLayout(trailerSectionIndex)
-                                                            runCatching { firstTrailerFocusRequester.requestFocus() }
+                                                            firstTrailerFocusRequester.tryRequestFocus()
                                                         } else {
                                                             listState.scrollToItemAndAwaitLayout(similarSectionIndex)
-                                                            runCatching { firstSimilarFocusRequester.requestFocus() }
+                                                            firstSimilarFocusRequester.tryRequestFocus()
                                                         }
                                                     }
                                                     true
@@ -233,10 +234,10 @@ fun MovieDetailLayout(
                                                     coroutineScope.launch {
                                                         if (castItems.isNotEmpty()) {
                                                             listState.scrollToItemAndAwaitLayout(castSectionIndex)
-                                                            runCatching { firstCastFocusRequester.requestFocus() }
+                                                            firstCastFocusRequester.tryRequestFocus()
                                                         } else {
                                                             listState.scrollToItemAndAwaitLayout(0)
-                                                            runCatching { primaryActionFocusRequester.requestFocus() }
+                                                            primaryActionFocusRequester.tryRequestFocus()
                                                         }
                                                     }
                                                     true
@@ -247,7 +248,7 @@ fun MovieDetailLayout(
                                                     nativeEvent.keyCode == android.view.KeyEvent.KEYCODE_DPAD_DOWN -> {
                                                     coroutineScope.launch {
                                                         listState.scrollToItemAndAwaitLayout(similarSectionIndex)
-                                                        runCatching { firstSimilarFocusRequester.requestFocus() }
+                                                        firstSimilarFocusRequester.tryRequestFocus()
                                                     }
                                                     true
                                                 }
@@ -303,15 +304,15 @@ fun MovieDetailLayout(
                                                     when {
                                                         trailers.isNotEmpty() -> {
                                                             listState.scrollToItemAndAwaitLayout(trailerSectionIndex)
-                                                            runCatching { firstTrailerFocusRequester.requestFocus() }
+                                                            firstTrailerFocusRequester.tryRequestFocus()
                                                         }
                                                         castItems.isNotEmpty() -> {
                                                             listState.scrollToItemAndAwaitLayout(castSectionIndex)
-                                                            runCatching { firstCastFocusRequester.requestFocus() }
+                                                            firstCastFocusRequester.tryRequestFocus()
                                                         }
                                                         else -> {
                                                             listState.scrollToItemAndAwaitLayout(0)
-                                                            runCatching { primaryActionFocusRequester.requestFocus() }
+                                                            primaryActionFocusRequester.tryRequestFocus()
                                                         }
                                                     }
                                                 }

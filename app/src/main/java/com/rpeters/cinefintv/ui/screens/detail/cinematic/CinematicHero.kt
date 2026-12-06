@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import com.rpeters.cinefintv.ui.navigation.tryRequestFocus
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -103,7 +104,7 @@ fun CinematicHero(
                         layoutInfo.viewportEndOffset > layoutInfo.viewportStartOffset &&
                             layoutInfo.visibleItemsInfo.any { it.index == 1 }
                     }.first { it }
-                    runCatching { primaryActionDownFocusRequester.requestFocus() }
+                    primaryActionDownFocusRequester.tryRequestFocus()
                 }
             }
         }

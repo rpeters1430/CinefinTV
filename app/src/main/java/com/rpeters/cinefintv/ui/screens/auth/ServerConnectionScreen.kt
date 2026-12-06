@@ -26,7 +26,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -157,7 +156,7 @@ internal fun AuthTextField(
     imeAction: ImeAction,
     keyboardType: KeyboardType,
     modifier: Modifier = Modifier,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
+    isPassword: Boolean = false,
 ) {
     CinefinTextInputField(
         label = label,
@@ -167,7 +166,7 @@ internal fun AuthTextField(
         modifier = modifier,
         imeAction = imeAction,
         keyboardType = keyboardType,
-        visualTransformation = visualTransformation,
+        isPassword = isPassword,
     )
 }
 

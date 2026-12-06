@@ -61,10 +61,10 @@ import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.Player
+import androidx.media3.common.text.SubtitleStyle
 import androidx.media3.common.util.UnstableApi
 import androidx.annotation.OptIn
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.CaptionStyleCompat
 import androidx.media3.ui.PlayerView
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
@@ -103,14 +103,14 @@ private fun PlayerView.applySubtitleAppearance(preferences: SubtitleAppearancePr
         setApplyEmbeddedFontSizes(false)
         setFixedTextSize(TypedValue.COMPLEX_UNIT_SP, preferences.textSize.sizeSp)
         setStyle(
-            CaptionStyleCompat(
-                textColorFor(preferences.textColor),
-                backgroundColorFor(preferences.background),
-                AndroidColor.TRANSPARENT,
-                CaptionStyleCompat.EDGE_TYPE_DROP_SHADOW,
-                AndroidColor.BLACK,
-                typefaceFor(preferences.font),
-            )
+            SubtitleStyle.Builder()
+                .setForegroundColor(textColorFor(preferences.textColor))
+                .setBackgroundColor(backgroundColorFor(preferences.background))
+                .setWindowColor(AndroidColor.TRANSPARENT)
+                .setEdgeType(SubtitleStyle.EDGE_TYPE_DROP_SHADOW)
+                .setEdgeColor(AndroidColor.BLACK)
+                .setTypeface(typefaceFor(preferences.font))
+                .build()
         )
     }
 }

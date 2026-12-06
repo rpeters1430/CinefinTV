@@ -61,6 +61,7 @@ import androidx.tv.material3.Text
 import com.rpeters.cinefintv.ui.components.CinefinTextInputField
 import com.rpeters.cinefintv.ui.components.ImmersiveBackground
 import com.rpeters.cinefintv.ui.components.TvMediaCard
+import com.rpeters.cinefintv.ui.navigation.tryRequestFocus
 import com.rpeters.cinefintv.ui.rememberTopLevelDestinationFocus
 import com.rpeters.cinefintv.ui.theme.LocalCinefinExpressiveColors
 import com.rpeters.cinefintv.ui.theme.LocalCinefinSpacing
@@ -123,7 +124,7 @@ internal fun SearchScreenContent(
     LaunchedEffect(shouldRestoreFocus) {
         if (!shouldRestoreFocus) return@LaunchedEffect
         val target = if (uiState.results.isNotEmpty()) firstResultFocusRequester else primaryContentRequester
-        runCatching { target.requestFocus() }
+        target.tryRequestFocus()
         onConsumedPause()
         shouldRestoreFocus = false
     }

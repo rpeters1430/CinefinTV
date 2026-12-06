@@ -62,6 +62,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import com.rpeters.cinefintv.ui.navigation.tryRequestFocus
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -395,7 +396,7 @@ private fun HomeLoadedContent(
                 bottomBufferPx = focusVisibilityBottomBufferPx,
             )
         }
-        runCatching { requester.requestFocus() }
+        requester.tryRequestFocus()
         delay(HOME_FOCUS_RESTORE_SETTLE_MS)
         shouldRestoreFocus = false
     }

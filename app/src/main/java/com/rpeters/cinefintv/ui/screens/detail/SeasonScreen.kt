@@ -35,6 +35,7 @@ import com.rpeters.cinefintv.ui.components.ConfirmDeleteDialog
 import com.rpeters.cinefintv.ui.components.ImmersiveBackground
 import com.rpeters.cinefintv.ui.components.MediaActionDialog
 import com.rpeters.cinefintv.ui.components.MediaActionDialogItem
+import com.rpeters.cinefintv.ui.navigation.tryRequestFocus
 import com.rpeters.cinefintv.ui.rememberTopLevelDestinationFocus
 import com.rpeters.cinefintv.ui.screens.detail.cinematic.DetailStripTitle
 import com.rpeters.cinefintv.ui.screens.detail.cinematic.FlatDetailHero
@@ -260,7 +261,7 @@ private fun SeasonContent(
                             if (listState.isScrollInProgress) return@FlatDetailHero
                             coroutineScope.launch {
                                 listState.scrollToItemAndAwaitLayout(2)
-                                runCatching { firstEpisodeFocusRequester.requestFocus() }
+                                firstEpisodeFocusRequester.tryRequestFocus()
                             }
                         }
                     } else {
@@ -294,7 +295,7 @@ private fun SeasonContent(
                                 ) {
                                     coroutineScope.launch {
                                         listState.scrollToItemAndAwaitLayout(0)
-                                        runCatching { primaryActionFocusRequester.requestFocus() }
+                                        primaryActionFocusRequester.tryRequestFocus()
                                     }
                                     true
                                 } else {

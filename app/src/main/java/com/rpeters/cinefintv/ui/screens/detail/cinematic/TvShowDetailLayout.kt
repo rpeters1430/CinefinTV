@@ -40,6 +40,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.rpeters.cinefintv.ui.components.TvMediaCard
+import com.rpeters.cinefintv.ui.navigation.tryRequestFocus
 import com.rpeters.cinefintv.ui.screens.detail.CastModel
 import com.rpeters.cinefintv.ui.screens.detail.DetailAnchor
 import com.rpeters.cinefintv.ui.screens.detail.DetailShelfPanel
@@ -120,7 +121,7 @@ fun TvShowDetailLayout(
         if (index < 0) return
         coroutineScope.launch {
             listState.scrollToItemAndAwaitLayout(index)
-            runCatching { requester.requestFocus() }
+            requester.tryRequestFocus()
         }
     }
 
@@ -158,7 +159,7 @@ fun TvShowDetailLayout(
                             if (listState.isScrollInProgress) return@FlatDetailHero
                             coroutineScope.launch {
                                 listState.scrollToItemAndAwaitLayout(firstContentIndex)
-                                runCatching { firstContentFocusRequester.requestFocus() }
+                                firstContentFocusRequester.tryRequestFocus()
                             }
                         }
                     } else {
@@ -316,15 +317,15 @@ fun TvShowDetailLayout(
                                                     when {
                                                         hasNextUp -> {
                                                             listState.scrollToItemAndAwaitLayout(nextUpIndex)
-                                                            runCatching { nextUpFocusRequester.requestFocus() }
+                                                            nextUpFocusRequester.tryRequestFocus()
                                                         }
                                                         seasons.isNotEmpty() -> {
                                                             listState.scrollToItemAndAwaitLayout(seasonIndex)
-                                                            runCatching { seasonFocusRequester.requestFocus() }
+                                                            seasonFocusRequester.tryRequestFocus()
                                                         }
                                                         else -> {
                                                             listState.scrollToItemAndAwaitLayout(0)
-                                                            runCatching { primaryActionFocusRequester.requestFocus() }
+                                                            primaryActionFocusRequester.tryRequestFocus()
                                                         }
                                                     }
                                                 }
@@ -394,19 +395,19 @@ fun TvShowDetailLayout(
                                                         when {
                                                             castItems.isNotEmpty() -> {
                                                                 listState.scrollToItemAndAwaitLayout(castIndex)
-                                                                runCatching { firstCastFocusRequester.requestFocus() }
+                                                                firstCastFocusRequester.tryRequestFocus()
                                                             }
                                                             hasNextUp -> {
                                                                 listState.scrollToItemAndAwaitLayout(nextUpIndex)
-                                                                runCatching { nextUpFocusRequester.requestFocus() }
+                                                                nextUpFocusRequester.tryRequestFocus()
                                                             }
                                                             seasons.isNotEmpty() -> {
                                                                 listState.scrollToItemAndAwaitLayout(seasonIndex)
-                                                                runCatching { seasonFocusRequester.requestFocus() }
+                                                                seasonFocusRequester.tryRequestFocus()
                                                             }
                                                             else -> {
                                                                 listState.scrollToItemAndAwaitLayout(0)
-                                                                runCatching { primaryActionFocusRequester.requestFocus() }
+                                                                primaryActionFocusRequester.tryRequestFocus()
                                                             }
                                                         }
                                                     }
@@ -418,7 +419,7 @@ fun TvShowDetailLayout(
                                                     nativeEvent.keyCode == android.view.KeyEvent.KEYCODE_DPAD_DOWN -> {
                                                     coroutineScope.launch {
                                                         listState.scrollToItemAndAwaitLayout(similarIndex)
-                                                        runCatching { firstSimilarFocusRequester.requestFocus() }
+                                                        firstSimilarFocusRequester.tryRequestFocus()
                                                     }
                                                     true
                                                 }
@@ -478,23 +479,23 @@ fun TvShowDetailLayout(
                                                     when {
                                                         trailers.isNotEmpty() -> {
                                                             listState.scrollToItemAndAwaitLayout(trailerIndex)
-                                                            runCatching { firstTrailerFocusRequester.requestFocus() }
+                                                            firstTrailerFocusRequester.tryRequestFocus()
                                                         }
                                                         castItems.isNotEmpty() -> {
                                                             listState.scrollToItemAndAwaitLayout(castIndex)
-                                                            runCatching { firstCastFocusRequester.requestFocus() }
+                                                            firstCastFocusRequester.tryRequestFocus()
                                                         }
                                                         hasNextUp -> {
                                                             listState.scrollToItemAndAwaitLayout(nextUpIndex)
-                                                            runCatching { nextUpFocusRequester.requestFocus() }
+                                                            nextUpFocusRequester.tryRequestFocus()
                                                         }
                                                         seasons.isNotEmpty() -> {
                                                             listState.scrollToItemAndAwaitLayout(seasonIndex)
-                                                            runCatching { seasonFocusRequester.requestFocus() }
+                                                            seasonFocusRequester.tryRequestFocus()
                                                         }
                                                         else -> {
                                                             listState.scrollToItemAndAwaitLayout(0)
-                                                            runCatching { primaryActionFocusRequester.requestFocus() }
+                                                            primaryActionFocusRequester.tryRequestFocus()
                                                         }
                                                     }
                                                 }

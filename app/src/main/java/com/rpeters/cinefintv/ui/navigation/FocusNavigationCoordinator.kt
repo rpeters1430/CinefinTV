@@ -70,7 +70,7 @@ class FocusNavigationCoordinator(private val scope: CoroutineScope) {
                 // Ensure layout has fully settled before requesting focus
                 withFrameNanos { }
                 withFrameNanos { }
-                runCatching { it.requestFocus() }
+                it.tryRequestFocus()
             }
         }
     }
@@ -93,6 +93,16 @@ class FocusNavigationCoordinator(private val scope: CoroutineScope) {
 
     private fun LazyListState.isIndexVisible(index: Int): Boolean =
         layoutInfo.visibleItemsInfo.any { it.index == index }
+}
+
+/**
+ * Requests focus without throwing if the [FocusRequester] is not yet attached.
+ */
+fun FocusRequester.tryRequestFocus() {
+    try {
+        requestFocus()
+    } catch (_: Exception) {
+    }
 }
 
 /**

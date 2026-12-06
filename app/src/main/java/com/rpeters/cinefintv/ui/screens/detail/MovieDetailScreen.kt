@@ -204,8 +204,9 @@ fun MovieDetailScreen(
                     similarItems = state.similarMovies,
                     onCastClick = { personId -> onOpenPerson(personId) },
                     onTrailerClick = { url ->
-                        runCatching {
+                        try {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        } catch (_: Exception) {
                         }
                     },
                     onSimilarClick = { onOpenMovie(it) },

@@ -29,7 +29,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -330,6 +329,6 @@ private fun AuthPasswordField(
         imeAction = ImeAction.Done,
         keyboardType = KeyboardType.Password,
         modifier = modifier,
-        visualTransformation = PasswordVisualTransformation(),
+        isPassword = true,
     )
 }

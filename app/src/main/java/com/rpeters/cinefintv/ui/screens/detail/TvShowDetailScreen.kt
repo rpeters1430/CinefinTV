@@ -214,8 +214,9 @@ fun TvShowDetailScreen(
                     similarItems = state.similarShows,
                     onCastClick = { personId -> onOpenPerson(personId) },
                     onTrailerClick = { url ->
-                        runCatching {
+                        try {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        } catch (_: Exception) {
                         }
                     },
                     onSimilarClick = { showId -> onOpenShow(showId) },

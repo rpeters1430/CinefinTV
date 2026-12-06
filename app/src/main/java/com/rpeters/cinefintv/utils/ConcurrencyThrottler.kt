@@ -59,7 +59,7 @@ object ConcurrencyThrottler {
         operation: suspend CoroutineScope.() -> T,
     ): Job {
         return throttleScope.launch {
-            throttle { operation() }
+            throttle { operation().let {} }
         }
     }
 }

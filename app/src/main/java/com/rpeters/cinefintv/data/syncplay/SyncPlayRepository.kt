@@ -80,7 +80,7 @@ class SyncPlayRepository @Inject constructor(
                 NewGroupRequestDto(groupName = groupName),
             ).content
             // Set this item as the group's queue
-            runCatching {
+            try {
                 client.syncPlayApi.syncPlaySetNewQueue(
                     PlayRequestDto(
                         playingQueue = listOf(java.util.UUID.fromString(itemId)),
@@ -88,6 +88,8 @@ class SyncPlayRepository @Inject constructor(
                         startPositionTicks = startPositionMs * 10_000L,
                     ),
                 )
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
             }
             val group = groupInfo.toSyncPlayGroup()
             _sessionState.value = SyncPlaySessionState.InGroup(group)

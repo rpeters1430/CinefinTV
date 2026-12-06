@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import com.rpeters.cinefintv.ui.navigation.tryRequestFocus
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
@@ -240,7 +241,7 @@ internal fun PlayerSkipIntroAction(
     LaunchedEffect(showSkip, controlsVisible, autoSkip) {
         if (showSkip && !controlsVisible && !autoSkip) {
             withFrameNanos { }
-            runCatching { focusRequester.requestFocus() }
+            focusRequester.tryRequestFocus()
         }
     }
 
@@ -301,7 +302,7 @@ internal fun PlayerSkipCreditsAction(
     LaunchedEffect(showSkip, controlsVisible, autoSkip) {
         if (showSkip && !controlsVisible && !autoSkip) {
             withFrameNanos { }
-            runCatching { focusRequester.requestFocus() }
+            focusRequester.tryRequestFocus()
         }
     }
 
@@ -413,7 +414,7 @@ internal fun NextEpisodeCard(
     LaunchedEffect(autoFocusPlayNow) {
         if (!autoFocusPlayNow) return@LaunchedEffect
         withFrameNanos { }
-        runCatching { playNowFocusRequester.requestFocus() }
+        playNowFocusRequester.tryRequestFocus()
     }
 
     Surface(
